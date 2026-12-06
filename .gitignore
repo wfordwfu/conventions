@@ -1,0 +1,5 @@
+# Ignore hidden files by default (.env, .DS_Store, editor swap files, ...);
+# let back in the ones this repo means to share.
+.*
+!.gitignore
+!.gitattributes

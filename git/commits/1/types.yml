@@ -1,0 +1,49 @@
+# Default commit types, version 1.
+# A project can replace this list with its own; see ../../README.md.
+# Each type names its source, so a reader can check where it comes from.
+
+sources:
+  conventional-commits:
+    name: Conventional Commits 1.0.0
+    url: https://www.conventionalcommits.org/en/v1.0.0/
+  angular:
+    name: Angular commit message guidelines
+    url: https://github.com/angular/angular/blob/main/contributing-docs/commit-message-guidelines.md
+  commitlint:
+    name: commitlint config-conventional
+    url: https://github.com/conventional-changelog/commitlint/tree/master/@commitlint/config-conventional
+
+types:
+  - key: feat
+    description: Adds a new capability.
+    source: conventional-commits
+  - key: fix
+    description: Corrects behavior that was wrong.
+    source: conventional-commits
+  - key: docs
+    description: Changes documentation only.
+    source: angular
+  - key: refactor
+    description: Restructures code without fixing a bug or adding a capability.
+    source: angular
+  - key: perf
+    description: Makes something faster or lighter without changing what it does.
+    source: angular
+  - key: test
+    description: Adds or corrects tests.
+    source: angular
+  - key: build
+    description: Changes how things are built or which dependencies are used.
+    source: angular
+  - key: ci
+    description: Changes automated pipelines and their configuration.
+    source: angular
+  - key: style
+    description: Changes formatting only (whitespace, layout), not meaning.
+    source: commitlint
+  - key: chore
+    description: Routine upkeep that fits no other type.
+    source: commitlint
+  - key: revert
+    description: Undoes an earlier commit.
+    source: commitlint
