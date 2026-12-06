@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # Tests for check.sh: each good message passes, and each broken rule fails with a reason.
-# Links use file:// to this folder, so it tests local changes and needs no network.
+# check.sh reads only local files, so these tests need no network.
 # Written for bash 3.2, the version macOS ships.
 set -u
 
 here=$(cd "$(dirname "$0")" && pwd)
 check="$here/check.sh"
-convention="file://$here"
+convention="https://github.com/wfordwfu/conventions/tree/main/git/commits/1"
+custom="https://example.com/project/commits/types.yml"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 failed=0
@@ -18,10 +19,11 @@ types:
     description: A new feature.
 EOF
 
-expect() {  # usage: expect pass|fail "<description>" <<EOF message EOF
+expect() {  # usage: expect pass|fail "<description>" [check.sh options] <<EOF message EOF
   local want=$1 desc=$2 got
+  shift 2
   cat > "$tmp/msg"
-  if "$check" "$tmp/msg" > "$tmp/out" 2>&1; then got=pass; else got=fail; fi
+  if "$check" "$@" "$tmp/msg" > "$tmp/out" 2>&1; then got=pass; else got=fail; fi
   if [ "$got" = fail ] && [ ! -s "$tmp/out" ]; then got="fail with no reason"; fi
   if [ "$got" = "$want" ]; then
     echo "$desc -> OK"
@@ -53,11 +55,11 @@ feat!: drop the old option
 commits-convention: $convention
 EOF
 
-expect pass "type from a commits-types override" <<EOF
+expect pass "type from a commits-types override" --types "$tmp/types.yml" <<EOF
 feature: add something
 
 commits-convention: $convention
-commits-types: file://$tmp/types.yml
+commits-types: $custom
 EOF
 
 # Header
@@ -79,11 +81,11 @@ feature: add something
 commits-convention: $convention
 EOF
 
-expect fail "default type not in the commits-types override" <<EOF
+expect fail "default type not in the commits-types override" --types "$tmp/types.yml" <<EOF
 fix: guard brew completions
 
 commits-convention: $convention
-commits-types: file://$tmp/types.yml
+commits-types: $custom
 EOF
 
 # Body
@@ -97,22 +99,37 @@ expect fail "no footers" <<EOF
 fix: guard brew completions
 EOF
 
-expect fail "commits-types without commits-convention" <<EOF
+expect fail "commits-types without commits-convention" --types "$tmp/types.yml" <<EOF
 feature: add something
 
-commits-types: file://$tmp/types.yml
-EOF
-
-expect fail "commits-convention links a version that doesn't exist" <<EOF
-fix: guard brew completions
-
-commits-convention: file://$here/../9
+commits-types: $custom
 EOF
 
 expect fail "footer without ': '" <<EOF
 fix: guard brew completions
 
 commits-convention $convention
+EOF
+
+# The list used must match the footers
+expect fail "commits-types footer, but no list given" <<EOF
+feature: add something
+
+commits-convention: $convention
+commits-types: $custom
+EOF
+
+expect fail "list given, but no commits-types footer" --types "$tmp/types.yml" <<EOF
+feature: add something
+
+commits-convention: $convention
+EOF
+
+expect fail "list given that doesn't exist" --types "$tmp/missing.yml" <<EOF
+feature: add something
+
+commits-convention: $convention
+commits-types: $custom
 EOF
 
 [ "$failed" -eq 0 ]
