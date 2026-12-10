@@ -26,4 +26,11 @@ fix(zsh): guard brew completions when brew is missing
 commits-convention: https://github.com/wfordwfu/conventions/tree/main/git/commits/1
 ```
 
+Some messages are written by git itself rather than by a person. They're left as git writes them, with no type or footers, and the check lets them through:
+
+- **Merge commits**, such as `Merge branch 'main' of …`, `Merge remote-tracking branch 'origin/main'` or `Merge pull request #12 from …`.
+- **`fixup!`, `squash!` and `amend!` commits**, which mark changes to fold into an earlier commit (`git commit --fixup`, then `git rebase --autosquash`). They're folded in before pushing, so they don't stay in shared history.
+
+These follow the defaults of [commitlint](https://github.com/conventional-changelog/commitlint/blob/master/@commitlint/is-ignored/src/defaults.ts), a widely used Conventional Commits checker. Unlike commitlint, revert commits are checked: git opens the editor for them, so they can use the `revert` type.
+
 This folder is version 1 of the commit convention, versioned as described in the [top-level README](../../../README.md#versions).

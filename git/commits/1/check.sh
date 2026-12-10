@@ -51,6 +51,13 @@ if [ ${#lines[@]} -eq 0 ]; then
   exit 1
 fi
 
+# Messages git writes itself are outside the convention (see README.md): merges, and the
+# fixup!/squash!/amend! commits that are folded into an earlier commit before pushing.
+exempt_re='^(Merge (branch|branches|remote-tracking branch|tag|commit|pull request) |(fixup|squash|amend)! )'
+if [[ ${lines[0]} =~ $exempt_re ]]; then
+  exit 0
+fi
+
 # Header: type(scope)!: description, with the scope and ! optional.
 header=${lines[0]}
 type=""

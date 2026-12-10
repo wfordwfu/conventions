@@ -132,4 +132,41 @@ commits-convention: $convention
 commits-types: $custom
 EOF
 
+# Messages git writes itself, which are outside the convention
+expect pass "merge of a branch" <<EOF
+Merge branch 'main' of github.com:wfordwfu/dotfiles
+EOF
+
+expect pass "merge of a remote-tracking branch" <<EOF
+Merge remote-tracking branch 'origin/main'
+EOF
+
+expect pass "merge of a pull request" <<EOF
+Merge pull request #12 from wfordwfu/topic
+
+feat: add a thing
+EOF
+
+expect pass "fixup commit" <<EOF
+fixup! feat(zsh): guard brew completions
+EOF
+
+expect pass "squash commit" <<EOF
+squash! feat(zsh): guard brew completions
+
+Folds in the test I forgot.
+EOF
+
+expect pass "amend commit" <<EOF
+amend! feat(zsh): guard brew completions
+
+feat(zsh): guard brew completions when brew is missing
+EOF
+
+expect fail "a message that only starts with Merge" <<EOF
+Merge my changes
+
+commits-convention: $convention
+EOF
+
 [ "$failed" -eq 0 ]
