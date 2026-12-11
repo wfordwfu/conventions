@@ -3,3 +3,6 @@
 .*
 !.gitignore
 !.gitattributes
+
+# The convention program, when go build writes it at the repo root
+/convention
