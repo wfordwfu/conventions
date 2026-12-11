@@ -11,20 +11,22 @@ Go code follows the standards the Go project itself publishes, most of which its
 - **Pure Go:** no cgo (Go calling C code), so a program builds for any platform from any machine and runs as a single file with nothing else to install. It builds for Linux and macOS (`darwin`), each on `amd64` and `arm64`.
 - **Dependencies:** the standard library first; an outside module only when it saves real work, since each one is code that can change or disappear. `go.mod` and `go.sum` are committed, and `go mod tidy` leaves them unchanged.
 
+
 ## Checking
 
-All of these must pass, from the module root:
+All of these must pass, from the module root. `gofmt -l` lists files it would change and `go mod tidy -diff` shows changes it would make, so both must show none. The block is safe to paste into zsh or bash.
 
 ```sh
-test -z "$(gofmt -l .)"   # lists files gofmt would change; must list none
-go vet ./...
+test -z "$(gofmt -l .)" && echo "gofmt: ok"
+go vet ./... && echo "go vet: ok"
 go test ./...
-go mod tidy -diff          # shows changes tidy would make; must show none
+go mod tidy -diff && echo "go mod tidy: ok"
 for os in linux darwin; do
   for arch in amd64 arm64; do
-    CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build ./... || exit 1
+    CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build ./... && echo "build $os/$arch: ok"
   done
 done
 ```
+
 
 This folder is version 1 of the Go convention, versioned as described in the [top-level README](../../README.md#versions).
