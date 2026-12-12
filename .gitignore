@@ -3,3 +3,6 @@
 .*
 !.gitignore
 !.gitattributes
+
+# git-commits-v1, when go build writes it into its own folder
+/git/commits/1/git-commits-v1/git-commits-v1
