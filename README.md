@@ -1,61 +1,72 @@
 # conventions
 
-A standard for professional engagement in shared work, and the conventions that put it into practice. It covers how work is agreed, checked and recorded, with every idea traced to a published source, and it doesn't depend on any particular tool or forge. How work is agreed between the people involved is set out in [`working-agreement`](working-agreement/).
+These are my best efforts at creating defaults for how work is done. They are aspirational and should not be considered binding in any way. They're a genuine effort to establish a standard for my own work, raise the level of the interactions I have, and tackle the problem in a holistic and cumulative way.
 
-Where an established convention exists, it's followed rather than a new one invented. Where none could be found, that's said.
+Every situation is different, and I don't claim to be an expert beyond being a thoughtful student in this space. If you disagree with something here, that is exactly the engagement I'm hoping to generate.
 
-The rest of this README applies the [working agreement](working-agreement/) to this repository itself, one section for each of its principles.
+This document is an implementation of the ideas I've outlined in [working agreements](working-agreements/) to improve communication.
 
-## The problem
+## What's here
 
-Work is collaboration: people acting together to produce something they all depend on. Each person holds a role, and each role carries responsibilities for the work. Each person works from assumptions about what those responsibilities are, both their own and everyone else's.[^ostrom]
+The project is a collection of tactics for different kinds of work, grouped into scope directories, alongside standalone considerations of problem areas. Problem areas are documented generally, and each tactic responds to a given problem. I don't have an ontology for these scopes in mind; this is very much evolving as I progress.
 
-The problem is the gap between the actual responsibilities of the role and the assumptions about the role people have. Taken to an extreme, this is the Tragedy of the Commons.
+The problem areas:
 
-Regardless of the scale, the problem still exists. The work will continue to get done, each person does their part as they assume it to be, but not in a way anyone intended. Each person's assumptions are a little different, and they're rarely stated, so the gap stays invisible until the work shows it. The gap is systemic. The tools people work in, the norms they inherit and the titles they hold all shape assumptions about roles, and none of them attempt to close the gap between those assumptions and the actual responsibilities.
+- [working agreements](working-agreements/)
 
-The gap has a cost. When a responsibility falls to the wrong role, the work is still covered, but by someone further from where it was done, and often without the authority to fix it directly. Fixing it there costs more than getting it right at the source, because more has been built on top of it, and a role without the authority to act has to escalate, wait or work around it. The Toyota Production System treats this as waste: quality is built in where the work is done, and the waiting and rework that come from doing it anywhere else are costs to be removed.[^ohno]
+The scopes:
 
-Closing the gap starts with respect. An assumption about someone's role is a decision about their responsibilities made without them, and it relates to them as a function rather than as a person. Martin Buber described this as the difference between I–It and I–Thou: between treating someone as an object and meeting them as a whole person.[^buber] Respect is meeting them: asking what their role is rather than assuming it, and stating your own so that nobody has to assume it of you. It applies to every role equally, starting with your own. Toyota holds respect for people as one of the two foundations of its way of working, alongside continuous improvement, and pairs it with a practice of presence: go and see for yourself, rather than working from what you assume or are told.[^liker]
+- [git](git/)
+- [go](go/)*
 
-Respect has to be practised, and to last, the practice has to fit within the tools and norms people already use rather than replace them.
+*The go scope is brief, but I wanted to start one to support building tooling in the git scope.
 
-## Approach
+## The problem to address
+
+Work is collaboration: people acting together to produce something they all depend on. Each person holds one or more roles that subsequently carry responsibilities for the work. Each person works from assumptions about what those responsibilities are, both their own and everyone else's. The problem is the gap between the actual responsibilities of the role and the assumptions people have about it. Shared work is a shared resource, and it fails when people use it without taking responsibility for maintaining it. Taken to an extreme, this is the Tragedy of the Commons: a resource overused and left unmaintained. Elinor Ostrom's work showed that it can be avoided when the people doing the work agree together on the rules for it, and can change them.[^ostrom]
+
+Roles are seldom if ever thoughtfully planned out, stated or checked.  Most often they are assumed based on experience, historical and cultural traditions, to name a few of the many possible sources. There is rarely an effort to close the gap, nor acknowledge that instances of work may be unique.
+
+The cumulative gap has a real cost. It shows up as things like unmaintained machines, slipping quality, technical debt, accidents, waste, burnout- each domain has names for it. When a responsibility falls to the wrong role, the work is still covered, but by someone further from where the problem originated, and often without the authority to fix it directly. Fixing it later costs more than getting it right at the source, because more has been built on top of it, and a role without the authority to act has to escalate, wait or work around it. Taiichi Ohno's Toyota Production System treats this as waste: quality is built in where the work is done, and the waiting and rework that come from doing it anywhere else are costs to be removed.[^ohno-tps]
+
+## How agreement works
 
 The gap closes when assumptions about roles are replaced by responsibilities that the people involved have stated and agreed. Peter Block's *Flawless Consulting* describes how to do that in practice.[^block]
 
-Agreement comes in two steps. First, the people involved agree on the roles the work needs, the responsibilities each role carries, and what each needs from the others. Then they agree on who takes each role on. Neither step is assumed. What's needed is asked for, and a role only becomes someone's when they agree to take it on. Assigning it without that agreement is just an assumption made formal, so each person is free to say yes, to say no, or to agree on something different. To make the first step concrete, each scope in this repository drafts the roles involved in its kind of work and the responsibilities expected of each. Where nothing else has been agreed, those drafted roles are a plain starting point for the conversation, not a substitute for it, and anything the people involved agree on takes precedence.
+Agreement comes in two steps:
 
-The agreement comes before the work, and the result is checked against it afterwards. When the work turns out differently than expected, because the problem isn't what it seemed or something new is needed, the people involved agree again rather than letting the work drift back onto assumptions. Throughout, each person says plainly what they see, including what's uncomfortable, because an unspoken concern is just another assumption.
+1. The people involved agree on the roles the work needs, the responsibilities each role carries, and what each needs from the others.
+2. They agree on who takes each role on.
 
-These agreements are made between people, in whatever conversation the work happens in. The conventions in this repository exist to support them, and they're kept as written, sourced and versioned conventions for the reasons below.
+What's needed is asked for, and a role only becomes someone's when they agree to take it on. Assigning it without that agreement is just an assumption made formal, so each person is free to say yes, to say no, to ignore the request (taken as a no) or to suggest an alternative for agreement. The roles drafted in each scope are a plain starting point for that conversation, not a substitute for it, and anything the people involved agree on takes precedence. Gaps in agreement are noted as risks.
 
-**Written down.** An agreement that isn't written down drifts back into assumptions. A written convention turns an assumption about a role into something anyone can read, question and agree to.
+The agreement comes before the work, and the result is checked against it afterwards. When the work turns out differently than expected, because the problem isn't what it seemed or something new is needed, the people involved agree again rather than letting the work drift. Throughout, each person says plainly what they see, including what's uncomfortable.
 
-**Standard where possible.** Where an established convention exists, it's followed rather than a new one invented, and where none could be found, that's said. Every convention traces to its source, so none of it rests on one person's preferences, and anyone can check it for themselves.
+## How the conventions are designed
 
-**In version control.** The conventions live with the work, not in a tool that might be replaced. Because they're versioned, any piece of work can point to the exact version of the convention it follows, and that reference keeps its meaning however the conventions change later. Any version control system would do; git is used because it's the established standard.
+**Written down.** A written convention turns an assumption about a role into something anyone can read, question and agree to.
 
-**Independent of tools.** The conventions work within the tools and norms people already use, without requiring any of them. Where a tool lacks something, the practice degrades gracefully to whatever medium is at hand, often plain email, rather than failing.[^mdn]
+**Standard where possible.** Where an established convention exists, it's followed rather than a new one invented. Where none can be found, one is created, clearly documented and kept as atomic as possible: one concern each. Every convention names its source or says that it has none, so anyone can check what it rests on.
 
-**Closest to the work.** The rules nearest the work take precedence: a project's own over shared ones, and shared ones over personal ones.[^gitconfig] Ostrom found that shared resources last when their rules fit local conditions and are made by the people they apply to.[^ostrom] Conventions that anyone can adopt, adapt and override let each team or project settle its own, rather than having them imposed.
+**In version control.** The conventions live with the work. Because they're versioned, any piece of work can point to the exact version of the convention it follows, and that reference keeps its meaning however the conventions change later. Any version control system would do; git is used because it's the established standard.
 
-**Options kept open.** Decisions that limit later options are deferred until they have to be made, unless deferring would cost too much.[^poppendieck] The conventions don't commit to any forge, earlier versions stay readable, and anything can change. Broad or irreversible changes, the most limiting of all, wait for an explicit yes.[^nielsen]
+**Independent of tools.** To last, a practice has to fit within the tools and norms people already use rather than replace them. The conventions don't require any particular tool or forge. Where a tool lacks something, the practice degrades gracefully to whatever medium is at hand, often plain email, rather than failing.[^mdn]
 
-**Not a policy.** None of this is binding. It's a stated standard that people choose to work by, open to question and revision as the work teaches more.
+**Closest to the work.** Where rules overlap, the most specific one applies: a project's own over those shared across projects, and shared ones over any one person's preferences. Software configuration commonly works this way; git, for one, applies its most specific layer last.[^gitconfig] Ostrom found that shared resources last when their rules fit local conditions and are made by the people they apply to.[^ostrom] Conventions that anyone can adopt, adapt and override let each team or project settle its own, rather than having them imposed.
+
+**Options kept open.** Decisions that limit later options are deferred until they have to be made, unless deferring would cost too much.[^poppendieck] Anything here can change, but broad or irreversible changes, the most limiting of all, wait for an explicit yes.[^nielsen]
 
 ## References
 
-Each source is noted where it's used, and listed in full below. Each scope lists its own sources.
+Each source is noted where it's used, and listed in full below.
 
-[^ostrom]: Elinor Ostrom, *Governing the Commons: The Evolution of Institutions for Collective Action*. Cambridge University Press, 1990; and *Understanding Institutional Diversity*. Princeton University Press, 2005.
-[^ohno]: Taiichi Ohno, *Toyota Production System: Beyond Large-Scale Production*. Productivity Press, 1988.
-[^buber]: Martin Buber, *I and Thou*, 1923. Translated by Walter Kaufmann. Charles Scribner's Sons, 1970.
-[^liker]: Jeffrey Liker, *The Toyota Way*. McGraw-Hill, 2004.
+[^ostrom]: Elinor Ostrom, ["Beyond Markets and States: Polycentric Governance of Complex Economic Systems"](https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/). Nobel Prize lecture, 8 December 2009.
+[^ohno-tps]: Taiichi Ohno, *Toyota Production System: Beyond Large-Scale Production*. Productivity Press, 1988.
+[^ohno-workplace]: Taiichi Ohno, *Taiichi Ohno's Workplace Management*, Special 100th Birthday Edition. Translated by Jon Miller. McGraw-Hill, 2013.
 [^block]: Peter Block, *Flawless Consulting: A Guide to Getting Your Expertise Used*, 4th edition. Wiley, 2023. ISBN 978-1-394-17730-1.
 [^mdn]: [Graceful degradation](https://developer.mozilla.org/en-US/docs/Glossary/Graceful_degradation) and [progressive enhancement](https://developer.mozilla.org/en-US/docs/Glossary/Progressive_Enhancement), MDN.
 [^gitconfig]: How git layers its [configuration files](https://git-scm.com/docs/git-config#FILES), most specific last.
 [^poppendieck]: Mary and Tom Poppendieck, *Lean Software Development: An Agile Toolkit*. Addison-Wesley, 2003. "Decide as late as possible."
 [^nielsen]: "Error prevention," in Jakob Nielsen's [10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
 
-This README follows [working-agreement/readmes/1](working-agreement/readmes/1/).
+This README follows [git/readmes/1](git/readmes/1/).
