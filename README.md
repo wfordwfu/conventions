@@ -4,7 +4,7 @@ These are my best efforts at creating defaults for how work is done. They are as
 
 Every situation is different, and I don't claim to be an expert beyond being a thoughtful student in this space. If you disagree with something here, that is exactly the engagement I'm hoping to generate.
 
-This document is an implementation of the ideas I've outlined in [working agreements](working-agreements/) to improve communication.
+This document is an implementation of the ideas I've outlined in [working agreements](working-agreements.md) to improve communication.
 
 ## What's here
 
@@ -12,7 +12,7 @@ The project is a collection of tactics for different kinds of work, grouped into
 
 The problem areas:
 
-- [working agreements](working-agreements/)
+- [working agreements](working-agreements.md)
 
 The scopes:
 
