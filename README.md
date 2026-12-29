@@ -6,7 +6,7 @@ Every situation is different, and I don't claim to be an expert beyond being a t
 
 This document is an implementation of the ideas I've outlined in [working agreements](working-agreements.md) to improve communication.
 
-## What's here
+## Overview
 
 The project is a collection of tactics for different kinds of work, grouped into scope directories, alongside standalone considerations of problem areas. Problem areas are documented generally, and each tactic responds to a given problem. I don't have an ontology for these scopes in mind; this is very much evolving as I progress.
 
@@ -21,13 +21,34 @@ The scopes:
 
 *The go scope is brief, but I wanted to start one to support building tooling in the git scope.
 
-## The problem to address
+## Problem
 
 Work is collaboration: people acting together to produce something they all depend on. Each person holds one or more roles that subsequently carry responsibilities for the work. Each person works from assumptions about what those responsibilities are, both their own and everyone else's. The problem is the gap between the actual responsibilities of the role and the assumptions people have about it. Shared work is a shared resource, and it fails when people use it without taking responsibility for maintaining it. Taken to an extreme, this is the Tragedy of the Commons: a resource overused and left unmaintained. Elinor Ostrom's work showed that it can be avoided when the people doing the work agree together on the rules for it, and can change them.[^ostrom]
 
 Roles are seldom if ever thoughtfully planned out, stated or checked.  Most often they are assumed based on experience, historical and cultural traditions, to name a few of the many possible sources. There is rarely an effort to close the gap, nor acknowledge that instances of work may be unique.
 
 The cumulative gap has a real cost. It shows up as things like unmaintained machines, slipping quality, technical debt, accidents, waste, burnout- each domain has names for it. When a responsibility falls to the wrong role, the work is still covered, but by someone further from where the problem originated, and often without the authority to fix it directly. Fixing it later costs more than getting it right at the source, because more has been built on top of it, and a role without the authority to act has to escalate, wait or work around it. Taiichi Ohno's Toyota Production System treats this as waste: quality is built in where the work is done, and the waiting and rework that come from doing it anywhere else are costs to be removed.[^ohno-tps]
+
+## Scope
+
+In scope are the conventions I use for my own work: the problem areas and scopes listed above, and the checks that go with them. Anything binding is out of scope, as is licensing, which I haven't settled yet.
+
+## Roles
+
+- **Maintainer:** I maintain this. I decide what's accepted, and I keep the current version working, in the time I have for it.
+- **Contributors** propose changes, as described in [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Users** adopt or adapt any of it for their own work, and tell me where it doesn't hold up.
+- **Agents** acting on it treat the conventions as instructions, and follow the most specific one that applies.
+
+If you see your role differently, say so.
+
+## Risks
+
+This rests on a few assumptions: that the work is kept in version control, and git in particular, and that no particular forge or tool is required. It's evolving, so anything here can change, and it has a single maintainer.
+
+## Status
+
+Active, and still taking shape. This README follows [git/readmes/1](git/readmes/1/).
 
 ## How agreement works
 
@@ -68,5 +89,3 @@ Each source is noted where it's used, and listed in full below.
 [^gitconfig]: How git layers its [configuration files](https://git-scm.com/docs/git-config#FILES), most specific last.
 [^poppendieck]: Mary and Tom Poppendieck, *Lean Software Development: An Agile Toolkit*. Addison-Wesley, 2003. "Decide as late as possible."
 [^nielsen]: "Error prevention," in Jakob Nielsen's [10 usability heuristics](https://www.nngroup.com/articles/ten-usability-heuristics/).
-
-This README follows [git/readmes/1](git/readmes/1/).
