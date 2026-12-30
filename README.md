@@ -8,18 +8,12 @@ This document is an implementation of the ideas I've outlined in [working agreem
 
 ## Overview
 
-The project is a collection of tactics for different kinds of work, grouped into scope directories, alongside standalone considerations of problem areas. Problem areas are documented generally, and each tactic responds to a given problem. I don't have an ontology for these scopes in mind; this is very much evolving as I progress.
+This project is a collection of tactics for different kinds of work, alongside standalone considerations of the problems they respond to.
 
-The problem areas:
+- **Problem areas** describe a problem in general terms, independent of any tool or kind of work. Each is a single document at the top level of the repository, such as [working agreements](working-agreements.md).
+- **Scopes** hold the tactics for a particular kind of work, each in its own directory. A tactic responds to a problem area, and is kept as a versioned convention, so that work can point to exactly the version it follows.
 
-- [working agreements](working-agreements.md)
-
-The scopes:
-
-- [git](git/)
-- [go](go/)*
-
-*The go scope is brief, but I wanted to start one to support building tooling in the git scope.
+The reasoning behind both is set out below, in [How agreement works](#how-agreement-works) and [How the conventions are designed](#how-the-conventions-are-designed). I don't have an ontology for problem areas and scopes in mind; it's evolving as I go.
 
 ## Problem
 

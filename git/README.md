@@ -40,7 +40,7 @@ Tools that squash or rewrite history when work is accepted can lose the record. 
 
 ## Status
 
-Active, and growing as conventions are added. This README follows [git/readmes/1](git/readmes/1/).
+Active, and growing as conventions are added. This README follows [readmes/1](git/readmes/1/).
 
 ## References
 

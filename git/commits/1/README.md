@@ -1,6 +1,6 @@
 # Commits
 
-Commit messages following [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). The first line of each commit says what kind of change it is and what it touches, in a fixed shape, so history can be read at a glance.
+Commit messages following [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). The first line of each commit says what kind of change it is and what it touches, in a fixed shape, so history can be read at a glance. Why commits carry the lasting record of the work is set out in [`git`](../../).
 
 ```
 type(scope): description
